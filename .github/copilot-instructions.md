@@ -83,7 +83,7 @@ The `CI` workflow runs all three on every pull request.
 
 - Image names and tags (table above), and the release tag format `YYYY-MM-DD` / `<stream>-YYYY-MM-DD`. The Homebridge UI reads the releases of this repository to offer Docker updates, and shows the release notes to users.
 - Inside the container: the volume path `/homebridge`, port 8581, `/homebridge/startup.sh`, `/homebridge/homebridgeContainer.json` (field `docker_tag`), `/opt/homebridge/Docker.manifest` and its table form.
-- Environment variables: `TZ`, `ENABLE_AVAHI`, `DSM_HOSTNAME`, `NO_BANNER`, `HOMEBRIDGE_RUN_AS_USER`, `PUID`, `PGID`, and the ones the UI reads (`DOCKER_HOMEBRIDGE_VERSION`, `HOMEBRIDGE_CONFIG_UI`, `CONFIG_UI_VERSION`).
+- Environment variables: `TZ`, `ENABLE_AVAHI`, `DSM_HOSTNAME`, `NO_BANNER`, `HOMEBRIDGE_RUN_AS_USER`, `PUID`, `PGID`, and the ones the UI reads (`DOCKER_HOMEBRIDGE_VERSION`, `HOMEBRIDGE_CONFIG_UI`).
 - From the apt package: `/opt/homebridge/start.sh`, `/opt/homebridge/source.sh` (which loads `/opt/homebridge/source-docker.sh`), `/usr/local/bin/hb-service`, and the apt repository `repo.homebridge.io` with its channels `stable`, `beta`, `alpha`, `legacy`.
 
 ## Rules for changes
