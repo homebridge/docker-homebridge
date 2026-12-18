@@ -4,11 +4,17 @@
 
 [ -e /homebridge/homebridge.log ] || touch /homebridge/homebridge.log
 
-# tail -F follows the log by name, so it keeps going when the UI truncates or
-# replaces the file
-
-if hb_resolve_service_user && hb_own_files /homebridge/homebridge.log; then
-  exec /command/s6-setuidgid homebridge tail -F /homebridge/homebridge.log
+# follow-log.js follows the log by name, like tail -F, so it keeps going when
+# the UI replaces the file. Unlike tail -F, it does not print the log again when
+# hb-service trims it (homebridge/docker-homebridge#1122). tail -F stays as the
+# fallback for an image without Node.js.
+set -- tail -F /homebridge/homebridge.log
+if [ -x /opt/homebridge/bin/node ]; then
+  set -- /opt/homebridge/bin/node /etc/s6-overlay/scripts/follow-log.js /homebridge/homebridge.log
 fi
 
-exec tail -F /homebridge/homebridge.log
+if hb_resolve_service_user && hb_own_files /homebridge/homebridge.log; then
+  exec /command/s6-setuidgid homebridge "$@"
+fi
+
+exec "$@"
