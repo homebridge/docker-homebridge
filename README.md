@@ -33,7 +33,9 @@ Please update your configurations to use the new image location for the latest u
 
 This is a **multi-architecture** image supporting x86_64 and ARM64v8 platforms, plus ARM32v7 on images not yet moved to Ubuntu 26.04 (see below). Images are built on Ubuntu 26.04 or 24.04 depending on the release stream, and Ubuntu 22.04 for `synology`.
 
-**Ubuntu 26.04 rollout and 32-bit ARM:** During fall 2026, every Homebridge Docker image except `synology` moves to Ubuntu 26.04, one release stream at a time. Node.js no longer publishes 32-bit builds, so images based on Ubuntu 26.04 no longer include the `arm32v7` (32-bit ARM) architecture. If you run Homebridge in Docker on a 32-bit ARM device, move to a 64-bit (`arm64v8`) OS to keep receiving updates. Images already published stay available under their dated tags (for example `2026-10-23`).
+**Ubuntu 26.04 rollout and 32-bit ARM:** During fall 2026, every Homebridge Docker image except `synology` moves to Ubuntu 26.04, one release stream at a time. Node.js no longer publishes 32-bit builds, so images based on Ubuntu 26.04 no longer include the `arm32v7` (32-bit ARM) architecture. If you run Homebridge in Docker on a 32-bit ARM device, move to a 64-bit (`arm64v8`) OS to keep receiving updates. Images already published stay available under their dated tags.
+
+**The stable image no longer supports 32-bit ARM.** Release [`2026-12-22`](https://github.com/homebridge/docker-homebridge/releases/tag/2026-12-22) was the last `latest` / `ubuntu` image to include `arm32v7`. You can stay on it with `homebridge/homebridge:2026-12-22`, but that tag gets no further updates.
 
 | Image Tag | Architectures | Release Type |
 | :--- | :--- | :--- |
