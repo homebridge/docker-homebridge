@@ -5,7 +5,7 @@
   "description": "Stub file to track versions of homebridge-apt-pkg and ffmpeg-for-homebridge for the 'stable' release stream of the Docker image",
   "dependencies": {
     "@homebridge/homebridge-apt-pkg": "2.0.31",
-    "ffmpeg-for-homebridge": "2.2.2"
+    "ffmpeg-for-homebridge": "2.2.3"
   },
   "docker": {
     "baseImage": "ubuntu:26.04"
