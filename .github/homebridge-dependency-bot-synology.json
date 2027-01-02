@@ -15,7 +15,7 @@
         },
         {
           "name": "ffmpeg-for-homebridge",
-          "tag": "latest"
+          "tag": "^2"
         }
       ]
     }
