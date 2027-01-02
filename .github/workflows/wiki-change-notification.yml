@@ -3,14 +3,14 @@ name: Wiki Changed Discord Notifications
 on:
   gollum
 
-permissions:
-  contents: read
+# This workflow only sends a message to Discord. It needs no rights in this repo.
+permissions: {}
 
 jobs:
   notify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/github-script@v9
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_WIKI_EDIT }}
         with:
